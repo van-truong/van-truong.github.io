@@ -12,14 +12,14 @@
   <meta property="og:title" content="Van Quynh Thi Truong — computational scientist & artist">
   <meta property="og:description" content="Many hats, click one: computational scientist, artist, athlete, outdoors nut, traveler.">
   <meta property="og:url" content="https://www.vansjoyfactory.com/">
-  <meta property="og:image" content="https://www.vansjoyfactory.com/headshot.jpg">
+  <meta property="og:image" content="https://www.vansjoyfactory.com/prof-pic.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Van Quynh Thi Truong — computational scientist & artist">
   <meta name="twitter:description" content="Many hats, click one: computational scientist, artist, athlete, outdoors nut, traveler.">
-  <meta name="twitter:image" content="https://www.vansjoyfactory.com/headshot.jpg">
+  <meta name="twitter:image" content="https://www.vansjoyfactory.com/prof-pic.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Caveat:wght@500;700&family=Bagel+Fat+One&family=Caveat+Brush&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
         integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
@@ -61,37 +61,163 @@
 
       <div class="portrait" id="portrait">
         <div class="portrait-frame">
-          <img src="headshot.jpg" alt="Van Quynh Thi Truong" class="headshot">
+          <img src="prof-pic.png" alt="Van Quynh Thi Truong" class="headshot">
           <div class="hat-slot" id="hat-slot" aria-hidden="true"></div>
           <div class="accessory-slot" id="accessory-slot" aria-hidden="true"></div>
-          <span class="portrait-caption" aria-hidden="true">hi, it's me! ☺</span>
         </div>
       </div>
 
       <div class="hero-text">
-        <h1 class="name">Van QT Truong</h1>
+        <p class="hello">Hello fellow traveler!</p>
+        <h1 class="name" aria-label="Van QT">
+          <!-- Bubble-letter name. Each letter is live text in the Bagel Fat One
+               font, filled with a pattern from <defs>; the "wobble" filter
+               roughens the edges so it reads as hand-drawn. To recolour a
+               letter, edit the two fills inside its <pattern>. -->
+          <svg class="bubble-name" viewBox="0 0 680 200" aria-hidden="true" focusable="false">
+            <defs>
+              <filter id="bl-wobble" x="-5%" y="-5%" width="110%" height="110%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.5" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <pattern id="bl-stripe-red" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+                <rect width="16" height="16" fill="#e63946"/><rect width="7" height="16" fill="#ffb3c1"/>
+              </pattern>
+              <pattern id="bl-dot-blue" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+                <rect width="20" height="20" fill="#2f6fde"/><circle cx="10" cy="10" r="4.2" fill="#fff"/>
+              </pattern>
+              <pattern id="bl-stripe-pink" width="14" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+                <rect width="14" height="18" fill="#ff5fa2"/><rect width="14" height="7" fill="#ffd6e8"/>
+              </pattern>
+              <pattern id="bl-dot-yellow" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+                <rect width="22" height="22" fill="#ffd23f"/><circle cx="6" cy="6" r="4" fill="#e63946"/><circle cx="17" cy="17" r="4" fill="#e63946"/>
+              </pattern>
+              <pattern id="bl-stripe-teal" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+                <rect width="18" height="18" fill="#19b5c8"/><rect width="8" height="18" fill="#1d3fa8"/>
+              </pattern>
+            </defs>
+            <g filter="url(#bl-wobble)">
+              <g transform="translate(72 152) rotate(-7)">
+                <text class="bl-shadow" x="7" y="9">V</text>
+                <text class="bl-sticker">V</text>
+                <text class="bl-ink">V</text>
+                <text fill="url(#bl-stripe-red)">V</text>
+              </g>
+              <g transform="translate(192 152) rotate(5)">
+                <text class="bl-shadow" x="7" y="9">A</text>
+                <text class="bl-sticker">A</text>
+                <text class="bl-ink">A</text>
+                <text fill="url(#bl-dot-blue)">A</text>
+              </g>
+              <g transform="translate(320 152) rotate(-4)">
+                <text class="bl-shadow" x="7" y="9">N</text>
+                <text class="bl-sticker">N</text>
+                <text class="bl-ink">N</text>
+                <text fill="url(#bl-stripe-pink)">N</text>
+              </g>
+              <g transform="translate(480 152) rotate(6)">
+                <text class="bl-shadow" x="7" y="9">Q</text>
+                <text class="bl-sticker">Q</text>
+                <text class="bl-ink">Q</text>
+                <text fill="url(#bl-dot-yellow)">Q</text>
+              </g>
+              <g transform="translate(602 152) rotate(-6)">
+                <text class="bl-shadow" x="7" y="9">T</text>
+                <text class="bl-sticker">T</text>
+                <text class="bl-ink">T</text>
+                <text fill="url(#bl-stripe-teal)">T</text>
+              </g>
+            </g>
+          </svg>
+        </h1>
+        <!-- Little doodles that wander under the name: a camper van on the
+             road, a bike on its own trail, palm trees, and cartoon Van hanging ten on a wave. Purely
+             decorative; motion is switched off for visitors who ask their
+             device to reduce motion (see ".doodle" in styles.css). -->
+        <div class="doodles" aria-hidden="true">
+          <svg width="0" height="0" style="position:absolute">
+            <symbol id="doodle-palm" viewBox="0 0 42 46">
+              <path d="M19 46 Q17 30 22 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+              <g fill="#4fb878" stroke="#2f8f5b" stroke-width="2.4" stroke-linejoin="round">
+                <path d="M22 16 Q10 14 5 24 Q12 17 22 16 Z"/>
+                <path d="M22 16 Q34 14 39 24 Q32 17 22 16 Z"/>
+                <path d="M22 16 Q12 4 2 11 Q12 9 22 16 Z"/>
+                <path d="M22 16 Q32 4 41 11 Q31 9 22 16 Z"/>
+                <path d="M22 16 Q16 2 8 1 Q15 6 22 16 Z"/>
+                <path d="M22 16 Q28 2 36 1 Q29 6 22 16 Z"/>
+              </g>
+              <circle cx="20.5" cy="17.5" r="2" fill="#e63946"/><circle cx="24" cy="18.5" r="2" fill="#e63946"/>
+            </symbol>
+          </svg>
+          <div class="doodle-lane doodle-road">
+            <svg class="doodle doodle-palm" style="left:12%;width:36px;animation-delay:0s" viewBox="0 0 42 46"><use href="#doodle-palm"/></svg>
+            <svg class="doodle doodle-palm" style="left:63%;width:30px;animation-delay:-2.4s" viewBox="0 0 42 46"><use href="#doodle-palm"/></svg>
+            <div class="doodle-track doodle-van-track">
+              <svg class="doodle doodle-van" viewBox="0 -2 80 46">
+                <g class="ink">
+                  <path d="M12 5 Q34 0 56 5 Q34 9 12 5 Z" fill="#ffd23f"/>
+                  <path d="M22 7 V9 M46 7 V9"/>
+                  <path d="M6 34 V16 Q6 8 14 8 H52 Q60 8 66 16 L72 24 Q74 26 74 29 V34 Z" fill="#fff"/>
+                  <path d="M6 24 H72 Q74 26 74 29 V34 H6 Z" fill="#e63946"/>
+                  <rect x="12" y="12" width="12" height="9" rx="2" fill="#bfe3f5"/>
+                  <rect x="28" y="12" width="12" height="9" rx="2" fill="#bfe3f5"/>
+                  <path d="M46 12 H53 Q57 12 60 16 L64 21 H46 Z" fill="#bfe3f5"/>
+                </g>
+                <g class="doodle-wheel"><circle cx="22" cy="35" r="6" fill="#14213d"/><path d="M22 31 V39 M18 35 H26" stroke="#fff" stroke-width="1.6"/></g>
+                <g class="doodle-wheel"><circle cx="58" cy="35" r="6" fill="#14213d"/><path d="M58 31 V39 M54 35 H62" stroke="#fff" stroke-width="1.6"/></g>
+              </svg>
+            </div>
+          </div>
+          <div class="doodle-lane doodle-trail">
+            <svg class="doodle doodle-palm" style="left:34%;width:30px;animation-delay:-1.5s" viewBox="0 0 42 46"><use href="#doodle-palm"/></svg>
+            <svg class="doodle doodle-palm" style="left:86%;width:36px;animation-delay:-3.2s" viewBox="0 0 42 46"><use href="#doodle-palm"/></svg>
+            <div class="doodle-track doodle-bike-track">
+              <svg class="doodle doodle-bike" viewBox="0 -8 64 60">
+                <path d="M39 -1 Q30 -3 22 5 Q30 3 37 6 Z" fill="#14213d"/>
+                <g class="ink">
+                  <g class="doodle-wheel"><circle cx="14" cy="40" r="10" fill="none"/><path d="M14 30 V50 M4 40 H24"/></g>
+                  <g class="doodle-wheel"><circle cx="50" cy="40" r="10" fill="none"/><path d="M50 30 V50 M40 40 H60"/></g>
+                  <path d="M14 40 L26 24 H42 L50 40 M26 24 L32 40 H14 M32 40 L42 24 L44 17 H48 M26 24 L24 19 M21 19 H28" fill="none"/>
+                  <path d="M25 18 L34 27 L33 38" fill="none"/>
+                  <path d="M36 8 L47 17" fill="none"/>
+                </g>
+                <path d="M25 18 L36 8" stroke="#ff5fa2" stroke-width="6" stroke-linecap="round"/>
+                <circle class="ink" cx="40" cy="3" r="4.5" fill="#f6cdb4"/>
+                <path d="M36 2 Q39 -4 44 0 Q40 0 37 4 Z" fill="#14213d"/>
+              </svg>
+            </div>
+          </div>
+          <div class="doodle-lane doodle-sea">
+            <div class="doodle-track doodle-surf-track">
+              <svg class="doodle doodle-surfer" viewBox="0 0 92 66">
+                <path d="M2 62 Q14 56 22 44 Q30 30 46 30 Q37 34 37 42 Q39 51 52 53 L90 57 V66 H2 Z" fill="#bfe3f5"/>
+                <path class="ink" d="M2 62 Q14 56 22 44 Q30 30 46 30 Q37 34 37 42 Q39 51 52 53 L90 57" fill="none" stroke="#2f6fde"/>
+                <path d="M26 45 q3 -2 5 1 M44 55 q3 -2 6 0 M64 58 q3 -2 6 0" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>
+                <g class="doodle-rider">
+                  <path class="ink" d="M24 53 Q52 45 84 48 Q52 55 24 53 Z" fill="#ffd23f"/>
+                  <path d="M68 13 Q57 13 54 26 Q60 21 67 21 Z" fill="#14213d"/>
+                  <g class="ink">
+                    <path d="M73 33 L77 47 M72 33 L80 47" fill="none"/>
+                    <path d="M71 24 L61 19 M72 24 L82 20" fill="none"/>
+                  </g>
+                  <path d="M71 23 L73 33" stroke="#e63946" stroke-width="6" stroke-linecap="round"/>
+                  <circle class="ink" cx="70" cy="16" r="4.5" fill="#f6cdb4"/>
+                  <path d="M66 15 Q69 9 74 13 Q70 13 67 17 Z" fill="#14213d"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
     <!-- ── HOME (default, no hat) ────────────────────────────────────── -->
     <section class="content" id="content-home" data-section="home">
-      <div class="section-header">
-        <h2>a true side quest queen</h2>
-      </div>
       <div class="intro">
-        <p class="lede">Hi, I'm Van Quynh! You can call me Van or Van QT for short. I'm a scientist and artist who's spent over a decade across academia, government, and industry. Outside of work, I surf, rock climb, mountain bike, make crowdsourced sculptures, community-build, and once bike toured across the United States. Born in rural Vietnam, raised in Florida, currently in Philadelphia.</p>
-        <p class="lede">This site is my attempt to collect all of my side quests into one pretty fun place, sorted by whichever hat I'm wearing. Pick one above to see what's underneath.</p>
+        <p class="lede">Hi, I'm Van Quynh! Call me Van or Van QT. I make zines, collages, and crowdsourced sculptures, and I surf, climb, and mountain bike whenever I can. I once bike toured across the United States. I'm also a scientist, but that's not what this page is about. This is my creative journal.</p>
       </div>
 
-      <div class="contact-block">
-        <p class="contact-label">Reach me</p>
-        <a class="contact-link" href="mailto:scientistvan@gmail.com">scientistvan@gmail.com</a>
-        <p class="contact-secondary">
-          <a href="https://linkedin.com/in/vanqtruong" target="_blank" rel="noopener">LinkedIn</a> ·
-          <a href="https://scholar.google.com/citations?hl=en&user=SDMqHnAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
-        </p>
-      </div>
-
+<!-- "Where I've been" map: hidden Dec 2026. Delete this comment line and the closing one below to restore.
       <h3 class="subhead" id="travel-map-heading" style="margin-top: 3.5rem;">Where I've been</h3>
       <p class="subhead-lede">Conferences, hackathons, fieldwork, bike tours, and the occasional vacation. Click a dot for the story so far.</p>
       <div class="travel-map-wrap">
@@ -100,43 +226,48 @@
           <p class="travel-map-fallback">The map needs JavaScript to draw.</p>
         </noscript>
       </div>
+      -->
 
-      <div class="subsection" id="fave-trips">
-        <h3 class="subhead">All-time fave trips</h3>
-        <p class="subhead-lede">A handful of trips that I wish I could relive — photos and highlights coming.</p>
-        <div class="fave-trips">
-          <article class="fave-trip">
-            <div class="fave-trip-photo"><img src="faves/2018_asheville/IMG_6453.JPG" alt="" loading="lazy" onerror="this.remove()"></div>
-            <div class="fave-trip-body">
-              <h4 class="fave-trip-title">Asheville keepin' it weird</h4>
-              <p class="fave-trip-meta">2019 · North Carolina</p>
-              <ul class="fave-trip-highlights">
-                <li>Ran out of fuel driving back from a hike — luckily the rest was downhill, and Brandon didn't tell me until a gas station was in sight.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="fave-trip">
-            <div class="fave-trip-photo"><img src="faves/2024_vietnam/PXL_20240818_111531286.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-            <div class="fave-trip-body">
-              <h4 class="fave-trip-title">Rediscovering Vietnam at a big age</h4>
-              <p class="fave-trip-meta">2024 · Vietnam</p>
-              <ul class="fave-trip-highlights">
-                <li>Bringing my partner to my village and introducing him to my elders.</li>
-                <li>Traveling around the countryside — including renting a moped scooter to explore the caves and nature around Phong Nha.</li>
-              </ul>
-            </div>
-          </article>
-          <article class="fave-trip">
-            <div class="fave-trip-photo"><img src="faves/2025_china/PXL_20251218_060634126.jpg" alt="" loading="lazy" onerror="this.remove()"></div>
-            <div class="fave-trip-body">
-              <h4 class="fave-trip-title">China is living in the future</h4>
-              <p class="fave-trip-meta">2025 · China</p>
-              <ul class="fave-trip-highlights">
-                <li>Brandon convincing a group of 6 to rent bikes and pedal 8+ miles (13 km) to the Wuhan zoo to see pandas.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
+      <!-- ── The grid ─────────────────────────────────────────────────
+           Old-school photo grid. Each <figure> is one post: the photo shows
+           as a square tile, and clicking it opens the post with its caption.
+           Newest first. To add a post, copy this block to the top of the grid:
+
+           <figure class="gram-post">
+             <img src="faves/your-folder/photo.jpg" alt="what's in the photo" loading="lazy">
+             <figcaption>
+               <strong>Post title</strong>
+               <span class="gram-meta">2026 · Place</span>
+               <p>Your caption. Add more <p> paragraphs if you like.</p>
+             </figcaption>
+           </figure>
+      ──────────────────────────────────────────────────────────────── -->
+      <div class="gram-grid" id="gram-grid">
+        <figure class="gram-post">
+          <img src="faves/2025_china/PXL_20251218_060634126.jpg" alt="" loading="lazy">
+          <figcaption>
+            <strong>China is living in the future</strong>
+            <span class="gram-meta">2025 · China</span>
+            <p>Brandon convincing a group of 6 to rent bikes and pedal 8+ miles (13 km) to the Wuhan zoo to see pandas.</p>
+          </figcaption>
+        </figure>
+        <figure class="gram-post">
+          <img src="faves/2024_vietnam/PXL_20240818_111531286.jpg" alt="" loading="lazy">
+          <figcaption>
+            <strong>Rediscovering Vietnam at a big age</strong>
+            <span class="gram-meta">2024 · Vietnam</span>
+            <p>Bringing my partner to my village and introducing him to my elders.</p>
+            <p>Traveling around the countryside — including renting a moped scooter to explore the caves and nature around Phong Nha.</p>
+          </figcaption>
+        </figure>
+        <figure class="gram-post">
+          <img src="faves/2018_asheville/IMG_6453.JPG" alt="" loading="lazy">
+          <figcaption>
+            <strong>Asheville keepin' it weird</strong>
+            <span class="gram-meta">2019 · North Carolina</span>
+            <p>Ran out of fuel driving back from a hike — luckily the rest was downhill, and Brandon didn't tell me until a gas station was in sight.</p>
+          </figcaption>
+        </figure>
       </div>
 
       <!-- Year-by-year travel timeline (rendered by travel.js into #travel-log).
@@ -162,12 +293,15 @@
 
       <nav class="section-nav" aria-label="Jump to section">
         <a href="#research-focus">Research focus</a>
+        <a href="#now">Now</a>
+        <a href="#awards">Awards</a>
+        <!-- hidden with their sections (Sept 2026):
         <a href="#news">News</a>
         <a href="#scientist-press">In the press</a>
         <a href="#education">Education</a>
         <a href="#service">Service</a>
         <a href="#publications">Publications</a>
-        <a href="#awards">Awards</a>
+        -->
       </nav>
 
       <div class="placeholder-note">
@@ -182,6 +316,15 @@
         <li>+ Technology &amp; society; Entrepreneurship ecosystems</li>
       </ul>
 
+      <h3 class="subhead" id="now">Now</h3>
+      <ul class="plain bigger">
+        <li>+ Back in Philadelphia after a spring AI residency in Cape Town with the Cooperative AI Research Fellowship.</li>
+        <li>+ Working on multi-agent AI systems and the institutions that keep them cooperative.</li>
+        <li>+ Helping organize the Trustworthy AI for Good workshop at ICML and the Bioinformatics Open Source Conference.</li>
+      </ul>
+
+      <!-- News feed: hidden Sept 2026 (CV material). Remove `hidden` to restore. -->
+      <div class="cv-only" hidden>
       <h3 class="subhead" id="news">News</h3>
       <p class="subhead-lede">Recent updates across hats.</p>
 
@@ -284,7 +427,10 @@
           <li><strong>Mid-May</strong> — Published a paper in <em>Nature Communications</em>: <a href="https://www.nature.com/articles/s41467-020-15766-z" target="_blank" rel="noopener">"Dissociable Neural Correlates of Uncertainty Underlie Different Exploration Strategies"</a>.</li>
         </ul>
       </div>
+      </div>
 
+      <!-- In the press: hidden Sept 2026 (CV material). Remove `hidden` to restore. -->
+      <div class="cv-only" hidden>
       <div class="subsection" id="scientist-press">
         <h3 class="subhead">In the press</h3>
         <p class="subhead-lede">Coverage of fellowships, scholarships, and student profiles.</p>
@@ -296,7 +442,10 @@
         </ul>
       </div>
       <br>
+      </div>
 
+      <!-- Education & training: hidden Sept 2026 (CV material). Remove `hidden` to restore. -->
+      <div class="cv-only" hidden>
       <h3 class="subhead" id="education">Education &amp; training</h3>
       <p class="subhead-lede">Where I learned (and from whom).</p>
       <div class="edu-section">
@@ -348,7 +497,10 @@
           </div>
         </div>
       </div>
+      </div>
 
+      <!-- Service & leadership: hidden Sept 2026 (CV material). Remove `hidden` to restore. -->
+      <div class="cv-only" hidden>
       <h3 class="subhead" id="service">Service &amp; leadership</h3>
       <ul class="plain bigger service-list">
         <li>Organizing Committee — Trustworthy AI4GOOD Workshop, ICML 2026</li>
@@ -438,8 +590,11 @@
       -->
 
       <br>
+      </div>
+
+      <!-- Publications: hidden Sept 2026 (CV material). Remove `hidden` to restore. -->
+      <div class="cv-only" hidden>
       <h3 class="subhead" id="publications">Publications</h3>
-      <p class="subhead-lede">Full list also on <a href="https://scholar.google.com/citations?hl=en&user=SDMqHnAAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 
       <div class="pubs-year">
         <h4 class="pubs-year-heading">2026</h4>
@@ -521,11 +676,17 @@
           <li><span class="pub-tag">Co-author</span> Lind, Martin, Sorg, Kennon, <strong>Truong</strong>, Aldridge, Hatem, Thompson, Jones. <a href="https://doi.org/10.1063/1.4942844" target="_blank" rel="noopener">Activation of Si implants into InAs characterized by Raman scattering</a>. <em>Journal of Applied Physics</em>, 2016.</li>
         </ul>
       </div>
+      </div>
 
-      <div class="feature awards-feature" id="awards">
+      <h3 class="subhead" id="awards" style="margin-top: 3rem;">Awards</h3>
+      <p class="subhead-lede">A few happy moments on stages. The full list lives on my CV.</p>
+
+      <!-- Award feature card hidden Sept 2026 (CV material). Remove `hidden` to restore. -->
+      <div class="feature awards-feature" id="awards-feature" hidden>
         <p class="feature-label">Recognition</p>
         <h4 class="feature-title">Selected awards &amp; funding</h4>
-        <div class="award-list">
+        <!-- Award list hidden Sept 2026 (CV material); the photos below stay. -->
+        <div class="award-list" hidden>
           <div class="award-row">
             <div class="award-text"><strong>Cooperative AI Research Fellowship</strong><span class="award-meta">12 of 1,100+ globally · 2026</span></div>
           </div>
@@ -1399,7 +1560,7 @@
       </section>
 
       <div class="online-outlets">
-        <p>Elsewhere: <a href="https://www.tiktok.com/@vansjoyfactory" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@vansjoyfactory" target="_blank" rel="noopener">YouTube</a> · <a href="https://linkedin.com/in/vanqtruong" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://scholar.google.com/citations?hl=en&amp;user=SDMqHnAAAAAJ" target="_blank" rel="noopener">Google Scholar</a></p>
+        <p>Elsewhere: <a href="https://www.tiktok.com/@vansjoyfactory" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.youtube.com/@vansjoyfactory" target="_blank" rel="noopener">YouTube</a></p>
       </div>
 
       </div>
@@ -1409,7 +1570,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>© Van Quynh Thi Truong · <a href="mailto:scientistvan@gmail.com">scientistvan@gmail.com</a></p>
+    <p>© 2026 Van QT</p>
     <p class="footer-meta">Sharing joy is a radical act. Built with ❤️.</p>
   </footer>
 
