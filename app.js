@@ -13,7 +13,6 @@ const allHats = [
   {
     id: 'home',
     label: 'Home',
-    tagline: 'a true side quest queen',
     asset: 'hats/home.svg',
     alt: 'Home',
     isHome: true,
@@ -28,6 +27,7 @@ const allHats = [
   },
   {
     id: 'artist',
+    retired: true,  // hidden Dec 2026 ahead of the single-page redesign
     label: 'Artsy',
     tagline: 'mixed media creative',
     asset: 'hats/beret.svg',
@@ -35,6 +35,7 @@ const allHats = [
   },
   {
     id: 'sporty',
+    retired: true,  // hidden Dec 2026 ahead of the single-page redesign
     label: 'Sporty',
     tagline: 'multi-sport athlete',
     asset: 'hats/baseball.svg',
@@ -72,6 +73,13 @@ const body          = document.body;
 let currentHatId = null;
 
 /* ── Render the dock ──────────────────────────────────────────────── */
+// With only Home left there is nothing to choose, so hide the whole
+// "hats I wear" block rather than show a one-button dock.
+if (hats.length <= 1) {
+  const navBlock = dock.closest('.nav-block');
+  if (navBlock) navBlock.style.display = 'none';
+  dock.closest('.hero')?.classList.add('no-dock');
+}
 hats.forEach(hat => {
   const btn = document.createElement('button');
   btn.className = 'hat-button';
@@ -381,6 +389,80 @@ loadLatestPosts();
     });
     document.addEventListener('keydown', onKey);
   }
+})();
+
+/* ── Photo grid: open a tile as a post (photo + caption) ────────────── */
+(function () {
+  const grid = document.getElementById('gram-grid');
+  if (!grid || typeof HTMLDialogElement === 'undefined') return;
+
+  const dialog = document.createElement('dialog');
+  dialog.className = 'gram-dialog';
+  dialog.innerHTML = `
+    <div class="gram-dialog-inner">
+      <div class="gram-dialog-photo"></div>
+      <div class="gram-dialog-caption"></div>
+    </div>
+    <button class="gram-dialog-nav gram-dialog-prev" type="button" aria-label="Previous post">‹</button>
+    <button class="gram-dialog-nav gram-dialog-next" type="button" aria-label="Next post">›</button>
+    <button class="gram-dialog-close" type="button" aria-label="Close post">×</button>
+  `;
+  document.body.appendChild(dialog);
+
+  const photo   = dialog.querySelector('.gram-dialog-photo');
+  const caption = dialog.querySelector('.gram-dialog-caption');
+  const prevBtn = dialog.querySelector('.gram-dialog-prev');
+  const nextBtn = dialog.querySelector('.gram-dialog-next');
+  const posts   = () => Array.from(grid.querySelectorAll('.gram-post'));
+  let index = 0;
+
+  function show(i) {
+    const all = posts();
+    if (i < 0 || i >= all.length) return;
+    index = i;
+    const img = all[i].querySelector('img');
+    const cap = all[i].querySelector('figcaption');
+    photo.innerHTML = '';
+    if (img) {
+      const big = new Image();
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      photo.appendChild(big);
+    }
+    caption.innerHTML = cap ? cap.innerHTML : '';
+    prevBtn.hidden = (i === 0);
+    nextBtn.hidden = (i === all.length - 1);
+    if (!dialog.open) dialog.showModal();
+  }
+
+  posts().forEach(post => {
+    post.tabIndex = 0;
+    post.setAttribute('role', 'button');
+    const title = post.querySelector('figcaption strong');
+    if (title) post.setAttribute('aria-label', `Open post: ${title.textContent}`);
+  });
+
+  grid.addEventListener('click', e => {
+    const post = e.target.closest('.gram-post');
+    if (post) show(posts().indexOf(post));
+  });
+  grid.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const post = e.target.closest('.gram-post');
+    if (!post) return;
+    e.preventDefault();
+    show(posts().indexOf(post));
+  });
+
+  prevBtn.addEventListener('click', () => show(index - 1));
+  nextBtn.addEventListener('click', () => show(index + 1));
+  dialog.querySelector('.gram-dialog-close').addEventListener('click', () => dialog.close());
+  // Click on the dimmed backdrop (the dialog element itself) closes it
+  dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft')  show(index - 1);
+    if (e.key === 'ArrowRight') show(index + 1);
+  });
 })();
 
 /* ── Light/Dark mode toggle ─────────────────────────────────────────── */
